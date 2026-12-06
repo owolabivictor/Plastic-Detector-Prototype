@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plastic Waste Detection System: live demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Plastic Waste Detection System: live demo</h1>
+      <p>
+        Point the camera at a bottle. The system marks it with a red box and a
+        beep, and keeps a count.
+      </p>
+    </header>
+
+    <main>
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="msg" id="msg">Press Start camera</div>
+      </div>
+
+      <aside class="panel">
+        <div class="row">
+          <div>
+            <div class="big" id="nowCount">0</div>
+            <small>in view now</small>
+          </div>
+          <div>
+            <div class="big" id="totalCount">0</div>
+            <small>counted this shift</small>
+          </div>
+        </div>
+        <div>Speed: <strong id="fps">0</strong> frames per second</div>
+        <div class="btns">
+          <button id="startBtn">Start camera</button>
+          <button id="stopBtn" class="alt" disabled>End shift</button>
+        </div>
+        <label
+          ><input type="checkbox" id="soundOn" checked /> Beep when a bottle is
+          counted</label
+        >
+        <h2 style="margin-top: 14px">Latest detections</h2>
+        <ul id="log">
+          <li>Nothing yet</li>
+        </ul>
+        <h2 style="margin-top: 14px" id="reportHead" hidden>Shift report</h2>
+        <pre id="report"></pre>
+        <p class="note">
+          This demo uses a pretrained model (COCO-SSD) that finds bottles of any
+          material. Our full system would be trained on local plastic bottles
+          and sachets, as planned in Section 7.
+        </p>
+      </aside>
+    </main>
+
+    <!-- Libraries: TensorFlow.js runs the model in the browser; COCO-SSD is a ready-made object detector -->
+    <script src="script.js"></script>
+  </body>
+</html>
